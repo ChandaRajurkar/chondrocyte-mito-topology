@@ -23,7 +23,7 @@ log = []
 def say(*a):
     s = " ".join(str(x) for x in a); print(s); log.append(s)
 
-_can_p = ROOT / "changed_architecture/output/governance/features_with_folds.csv"
+_can_p = ROOT / "canonical_pipeline/output/governance/features_with_folds.csv"
 _pipe_p = ROOT / "output/features/single_cell_features.csv"
 can = pd.read_csv(_can_p if _can_p.exists() else DATA / "features_with_folds.csv")
 pipe = pd.read_csv(_pipe_p if _pipe_p.exists() else DATA / "single_cell_features.csv")

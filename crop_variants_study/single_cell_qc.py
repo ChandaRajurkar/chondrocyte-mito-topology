@@ -45,7 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from pipeline import io_utils, segmentation          # noqa: E402
-from changed_architecture import config as C          # noqa: E402
+from canonical_pipeline import config as C          # noqa: E402
 
 warnings.filterwarnings("ignore")
 

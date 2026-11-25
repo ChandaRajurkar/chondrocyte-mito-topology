@@ -2,7 +2,7 @@
 Vision-Mamba — GPU only (mamba-ssm uses CUDA kernels).
 
 Same canonical field-grouped folds as every other model in this package and
-in changed_architecture/ (data/canonical_manifest.csv), so results join the
+in canonical_pipeline/ (data/canonical_manifest.csv), so results join the
 CPU leaderboard directly instead of needing separate interpretation.
 
 The CPU side already ran a pure-PyTorch emulation of this model

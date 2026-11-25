@@ -13,7 +13,7 @@ To protect unpublished microscopy acquisitions and clinical/experimental assets,
 
 Instead, this repository supports **two full workflows**:
 1. **Zero-image reproduction (works immediately out of the box):** Uses the bundled single-cell feature tables (`data/single_cell_features.csv`, `data/features_with_folds.csv`), QC/Cellpose tables (`data/canonical_qc.csv`, `results/gpu/cellpose_crosscheck.csv`), and saved out-of-fold prediction matrices (`results/gpu/*/*.npz`) to verify all statistical tests, feature-based machine learning models, stability/McNemar analyses, senescence scoring, and summary figures.
-2. **Full from-TIFF & GPU reproduction:** When the raw TIFF directories (`DMSO/`, `IL13/`, `TNFa/`, `H2o2/`, `bgal/`) are placed at the repository root (or mounted via symlink), the full pipeline regenerates watershed/Cellpose masks, extracts all morphometric + network-topology features, exports 256 px native single-cell crops (`changed_architecture/make_crops_v2.py`), and retrains all deep image models (`gpu/`).
+2. **Full from-TIFF & GPU reproduction:** When the raw TIFF directories (`DMSO/`, `IL13/`, `TNFa/`, `H2o2/`, `bgal/`) are placed at the repository root (or mounted via symlink), the full pipeline regenerates watershed/Cellpose masks, extracts all morphometric + network-topology features, exports 256 px native single-cell crops (`canonical_pipeline/make_crops_v2.py`), and retrains all deep image models (`gpu/`).
 
 ## Repository Structure
 
@@ -24,11 +24,11 @@ Instead, this repository supports **two full workflows**:
 ├── LICENSE                      # MIT License
 ├── CITATION.cff
 ├── requirements.txt
-├── data/                        # Non-image CSV/JSON feature tables, manifests, QC flags & splits
+├── data/                        # CSV/JSON feature tables, manifests, QC flags & splits
 ├── results/
 │   └── gpu/                     # Saved OOF .npz prediction arrays, reports & Cellpose cross-check
 ├── pipeline/                    # Deterministic segmentation, 65-feature & graph extraction, downstream ML
-├── changed_architecture/        # Canonical field-grouped 5-fold pipeline, QC/attrition, crop v2, CPU models
+├── canonical_pipeline/          # Canonical field-grouped 5-fold pipeline, QC/attrition, crop v2, CPU models
 ├── crop_variants_study/         # Cropping-protocol ablation (unmasked / v1 / softmask / hardmask / mask4ch) & merge QC
 ├── gpu/                         # Canonical GPU ViT-B/16, ResNet18 & Vision-Mamba training + stability/McNemar tests
 │   ├── src/                     # Primary protocol-v2 training scripts (CROP_PROTOCOL, QC_FILTER env switches)
@@ -50,18 +50,18 @@ pip install -r requirements.txt
 ```
 
 Optional extras:
-- **CUDA Vision-Mamba & GPU training**: see [gpu/requirements_gpu.txt](gpu/requirements_gpu.txt) (on CPU, `changed_architecture/cpu_mamba.py` provides a pure-PyTorch selective scan block).
+- **CUDA Vision-Mamba & GPU training**: see [gpu/requirements_gpu.txt](gpu/requirements_gpu.txt) (on CPU, `canonical_pipeline/cpu_mamba.py` provides a pure-PyTorch selective scan block).
 - **Cellpose segmentation cross-check**: `pip install cellpose>=2.2` (required only by `pipeline/cellpose_compare.py`, `pipeline/multinucleation.py`, and `gpu/cellpose_crosscheck.py`).
 
 ### 2. Run Zero-Image Reproduction (No Raw Images Required)
 
 ```bash
 # Governed canonical 5-fold pipeline (RF, ablation, SHAP, field-level stats, senescence score, UMAP, report)
-python -m changed_architecture.models_features
-python -m changed_architecture.stats_inference
-python -m changed_architecture.senescence
-python -m changed_architecture.embedding
-python -m changed_architecture.report
+python -m canonical_pipeline.models_features
+python -m canonical_pipeline.stats_inference
+python -m canonical_pipeline.senescence
+python -m canonical_pipeline.embedding
+python -m canonical_pipeline.report
 
 # Classical downstream analyses from bundled data/single_cell_features.csv
 python -m pipeline.analyze

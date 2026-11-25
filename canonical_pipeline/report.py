@@ -1,5 +1,5 @@
 """
-Stage 7c — Consolidated, results-agnostic report (review B1/B2).
+Stage 7c — Consolidated, results-agnostic report.
 
 Collects every stage's outputs into report/REPORT.md and a single
 like-for-like leaderboard (all rows evaluated on the SAME field-grouped
@@ -42,7 +42,7 @@ def _to_md(df):
 
 def run_report():
     C.ensure_dirs()
-    parts = ["# Revised-Architecture Run Report\n"]
+    parts = ["# Canonical Pipeline Run Report\n"]
     parts.append(
         "> **Design limitations (read first):** n = 1 biological replicate; "
         "one well per condition (condition is confounded with well/session — "

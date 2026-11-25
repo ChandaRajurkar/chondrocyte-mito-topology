@@ -1,6 +1,6 @@
 """
 ResNet18 transfer learning — GPU (also runs fine on CPU; already done there
-for the full 5-fold CV in changed_architecture/models_vit_mamba.py). Included
+for the full 5-fold CV in canonical_pipeline/models_vit_mamba.py). Included
 here so a GPU platform can reproduce it quickly (~seconds/fold) and confirm
 consistency with the CPU numbers before trusting the ViT/Mamba GPU runs.
 

@@ -2,7 +2,7 @@
 ViT-B/16 — FULL fine-tune on single-cell crops, GPU only.
 
 Uses the SAME canonical field-grouped fold assignment as every CPU model
-in changed_architecture/ (data/canonical_manifest.csv). Full fine-tuning
+in canonical_pipeline/ (data/canonical_manifest.csv). Full fine-tuning
 was measured at ~1.2 s/image on CPU (3.3h/fold) and was not attempted
 there; on GPU this should take a few minutes per fold.
 

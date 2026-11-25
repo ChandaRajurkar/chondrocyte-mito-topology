@@ -29,8 +29,8 @@ Outputs:
                       before masking (0 after masking, kept for the audit)
 
 Run on the machine holding the raw images:
-    python -m changed_architecture.make_crops_v2                # all fields
-    python -m changed_architecture.make_crops_v2 --limit-fields 2   # smoke test
+    python -m canonical_pipeline.make_crops_v2                # all fields
+    python -m canonical_pipeline.make_crops_v2 --limit-fields 2   # smoke test
 """
 import argparse
 import time

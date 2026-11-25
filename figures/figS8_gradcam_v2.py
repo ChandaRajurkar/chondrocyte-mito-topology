@@ -28,7 +28,7 @@ torch.manual_seed(SEED); np.random.seed(SEED)
 if not (CROPS / "crops_v2").is_dir():
     raise SystemExit(
         f"Grad-CAM requires 256 px protocol-v2 crop images under {CROPS / 'crops_v2'}, "
-        "which are excluded from the public repository. Run `python -m changed_architecture.make_crops_v2` "
+        "which are excluded from the public repository. Run `python -m canonical_pipeline.make_crops_v2` "
         "with raw confocal TIFFs first."
     )
 
@@ -46,7 +46,7 @@ mask_frac = (raw.max(-1) > 0).mean((1, 2))          # fraction of window inside 
 inside = raw.max(-1) > 0
 mito_mean = np.array([raw[i, ..., 0][inside[i]].mean() if inside[i].any() else 0
                       for i in range(len(raw))])
-_gov_path = ROOT / "changed_architecture" / "output" / "governance" / "features_with_folds.csv"
+_gov_path = ROOT / "canonical_pipeline" / "output" / "governance" / "features_with_folds.csv"
 gov = pd.read_csv(_gov_path if _gov_path.exists() else DATA / "features_with_folds.csv")[["crop_path", "touches_image_edge"]]
 man = man.merge(gov, on="crop_path", how="left")
 man["touches_image_edge"] = man["touches_image_edge"].fillna(True).astype(bool)

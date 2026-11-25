@@ -1,5 +1,5 @@
 """
-Stage 7a — Calibrated senescence score (review B6).
+Stage 7a — Calibrated senescence score.
 
 Explicit, fully specified scoring module:
   labels     : inflammation (IL13, TNFa) = 0  vs  senescence (H2o2, bgal) = 1
@@ -10,7 +10,7 @@ Explicit, fully specified scoring module:
                score is a usable probability, not a raw vote fraction.
   threshold  : Youden J on the out-of-fold ROC (rule stated, not implicit).
   uncertainty: per-condition "fraction senescent-like" with bootstrap CIs
-               over FIELDS (review A6).
+               over FIELDS.
 """
 import numpy as np
 import pandas as pd

@@ -177,7 +177,7 @@ def process_field(cond, fname, fdir, save_qc=False):
         row["nuc_cyto_ratio"] = (row["nuc_area"] / row["cell_area"]
                                  if row["cell_area"] else np.nan)
 
-        # review A7: degree-preserving null sigma + size covariate
+        # degree-preserving null sigma + size covariate
         G = mito_graph_object(cell_mask, mito_mask, ch["mito"])
         sig_dp, lcc_n = sigma_rewired(G)
         row["graph_sigma_rewired"] = sig_dp
@@ -188,7 +188,7 @@ def process_field(cond, fname, fdir, save_qc=False):
         row["touches_neighbor"] = touch_neigh
         row["touches_image_edge"] = touch_edge
 
-        # review A1: crop for deep models
+        # single-cell crop for deep models
         cy, cx = (int(v) for v in creg.centroid)
         try:
             row["crop_path"] = _make_crop(ch_crop, cy, cx, cond, fname, cid)

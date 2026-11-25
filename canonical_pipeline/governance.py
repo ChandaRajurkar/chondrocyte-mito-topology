@@ -1,5 +1,5 @@
 """
-Stage 4 — Data governance: ONE canonical field-grouped split (review A2).
+Stage 4 — Data governance: ONE canonical field-grouped split.
 
 Every model family (RF, feature-selection RF, MLP-on-graph-descriptors,
 ablation, CNN on crops, embedding, senescence score) consumes the SAME

@@ -1,15 +1,15 @@
 """
 Stage 5c — ViT / Vision-Mamba / ResNet18 on single-cell crops.
 
-Completes the like-for-like leaderboard (review A2): these consume the SAME
+Completes the like-for-like leaderboard: these consume the SAME
 canonical field-grouped split as the RF and CNN models, so every row of the
 leaderboard is evaluated on identical held-out fields.
 
-    python -m changed_architecture.models_vit_mamba --model vit_probe
-    python -m changed_architecture.models_vit_mamba --model resnet18
-    python -m changed_architecture.models_vit_mamba --model vit_finetune
-    python -m changed_architecture.models_vit_mamba --model mamba
-    python -m changed_architecture.models_vit_mamba --model all
+    python -m canonical_pipeline.models_vit_mamba --model vit_probe
+    python -m canonical_pipeline.models_vit_mamba --model resnet18
+    python -m canonical_pipeline.models_vit_mamba --model vit_finetune
+    python -m canonical_pipeline.models_vit_mamba --model mamba
+    python -m canonical_pipeline.models_vit_mamba --model all
 
 CPU BUDGET (measured on this machine, 4 threads — no CUDA):
     vit_probe     frozen ViT-B/16 embeddings extracted ONCE (~7 min for 1054
@@ -20,7 +20,7 @@ CPU BUDGET (measured on this machine, 4 threads — no CUDA):
                   ONLY. Full 12-block fine-tuning measured 3.3 h/fold and is
                   not attempted here.
     mamba         VisionMambaCPU (pure-PyTorch selective scan from
-                  changed_architecture/cpu_mamba.py) trained from scratch, ~90 min, HOLDOUT
+                  canonical_pipeline/cpu_mamba.py) trained from scratch, ~90 min, HOLDOUT
                   FOLD ONLY. The scan is a python loop over patch tokens, so
                   cost scales with token count, not parameters.
 
@@ -70,7 +70,7 @@ def _resolve_crop_dir():
     raise FileNotFoundError(
         f"Single-cell crops not found under {C.CROP_DIR} or {C.DATA_DIR / 'crops'}. "
         "Crop PNGs are excluded from the public repository and require raw confocal TIFFs "
-        "plus `python -m changed_architecture.extraction`."
+        "plus `python -m canonical_pipeline.extraction`."
     )
 
 

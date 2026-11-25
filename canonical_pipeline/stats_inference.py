@@ -1,11 +1,11 @@
 """
-Stage 6 — Cluster-aware statistical inference (review A6).
+Stage 6 — Cluster-aware statistical inference.
 
 Cells within a field are pseudo-replicates: inference here runs on
 FIELD-LEVEL means, with Benjamini-Hochberg FDR across features, Cliff's
 delta effect sizes, and bootstrap CIs computed by resampling FIELDS.
 
-Also addresses A7: reports small-world sigma (rewired null) alongside the
+Also reports small-world sigma (rewired null) alongside the
 largest-component size covariate, so readers can see how much of the sigma
 difference tracks network size.
 """

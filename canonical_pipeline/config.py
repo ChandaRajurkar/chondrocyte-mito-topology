@@ -1,12 +1,12 @@
 """
-Stage 1 — Input & acquisition configuration for the REVISED architecture.
+Stage 1 — Input & acquisition configuration for the canonical governed pipeline.
 
-Implements review items:
-  B7  : acquisition metadata surfaced (MIACME placeholders below)
-  A5  : the condition<->well<->session confound is recorded here as a
-        first-class design note; downstream reports must describe results
-        as WITHIN-EXPERIMENT separability (n = 1 biological replicate).
-  Minor-4 : seeds and parameters centralised for reproducibility.
+Notes:
+  - Acquisition metadata is recorded in `ACQUISITION`.
+  - The condition<->well<->session structure is recorded here as a
+    first-class design note; downstream reports describe results
+    as WITHIN-EXPERIMENT separability (n = 1 biological replicate).
+  - Seeds and parameters are centralized here for reproducibility.
 
 This package intentionally REUSES the validated low-level extraction
 primitives from `pipeline/` (segmentation, base features); everything
@@ -50,14 +50,14 @@ CONDITION_GROUP = {
 # Binary senescence-score labels (DMSO is scored but never used for fitting)
 BINARY_LABELS = {"IL13": 0, "TNFa": 0, "H2o2": 1, "bgal": 1}
 
-# DESIGN NOTE (review A5): one well per condition, n = 1 donor. Condition is
+# DESIGN NOTE: one well per condition, n = 1 donor. Condition is
 # perfectly confounded with well / staining batch / imaging session. Per-field
 # normalization (normalization.py) mitigates illumination artifacts, but all
 # results remain within-experiment separability.
 N_BIOLOGICAL_REPLICATES = 1
 
 # ----------------------------------------------------------------------
-# Acquisition metadata (review B7, MIACME). Fill from microscope logs.
+# Acquisition metadata. Fill from microscope logs.
 ACQUISITION = dict(
     microscope="Zeiss LSM 980 with Airyscan",
     stains=dict(mito="PK Mito Red (mass/morphology dye, NOT potentiometric)",
@@ -67,7 +67,7 @@ ACQUISITION = dict(
     numerical_aperture=None,             # [TO FILL]
     microns_per_pixel=None,              # [TO FILL] -> None = pixel units
     bit_depth="8-bit RGB export (semi-quantitative intensities)",
-    z="single plane (2D projection; see graph-topology caveat, review B5)",
+    z="single plane (2D projection; graph-topology projection caveat)",
 )
 
 # ----------------------------------------------------------------------
@@ -124,7 +124,7 @@ NORMALIZE_FOR_SEGMENTATION = False
 NORMALIZE_FOR_CROPS = False
 
 # Substrings identifying intensity-derived features, excluded from the
-# illumination-robustness control model (review A5). Including "density"
+# illumination-robustness control model. Including "density"
 # keeps exact parity with the published 47-feature control run in REPORT.md
 # (excluding "density" retains 4 structural density descriptors -> 51 features).
 INTENSITY_FEATURE_MARKERS = ("intensity", "glcm", "stress_texture", "density",
@@ -132,10 +132,10 @@ INTENSITY_FEATURE_MARKERS = ("intensity", "glcm", "stress_texture", "density",
 QC_OVERLAYS_PER_COND = 3 # save QC overlays for the first N fields per condition
 
 GRAPH_MIN_NODES = 3      # graph-eligibility threshold (drives attrition table)
-SIGMA_NULLS = 5          # degree-preserving rewired nulls per cell (review A7)
+SIGMA_NULLS = 5          # degree-preserving rewired nulls per cell
 
-REDUNDANCY_RHO = 0.90    # |Spearman| threshold for the redundancy screen (A8)
-N_BOOT = 1000            # bootstrap resamples over FIELDS (review A6)
+REDUNDANCY_RHO = 0.90    # |Spearman| threshold for the redundancy screen
+N_BOOT = 1000            # bootstrap resamples over FIELDS
 
 
 def ensure_dirs():

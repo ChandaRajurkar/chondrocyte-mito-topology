@@ -63,7 +63,7 @@ else:
     for j, (lab, _) in enumerate(variants):
         axA.text(j + 0.5, len(examples) + 0.05, lab, ha="center", va="bottom", fontsize=6.0, color=INK2)
     axA.text(len(variants) / 2, -0.18,
-             "Single-cell crop images omitted from public repo; extract from raw TIFFs via changed_architecture.make_crops_v2",
+             "Single-cell crop images omitted from public repo; extract from raw TIFFs via canonical_pipeline.make_crops_v2",
              ha="center", va="top", fontsize=6.0, color=INK2, style="italic")
     axA.set_xticks([]); axA.set_yticks([])
     for s in axA.spines.values():

@@ -9,7 +9,7 @@ Thumbs.db
 
 # Generated verification / analysis outputs
 output/
-changed_architecture/output/
+canonical_pipeline/output/
 
 # Confidential / large microscopy images, extracted crops & checkpoints
 *.tif

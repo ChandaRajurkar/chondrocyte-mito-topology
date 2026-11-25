@@ -1,5 +1,5 @@
 """
-Stage 2a — Per-field illumination / background normalization (review A5).
+Stage 2a — Per-field illumination / background normalization.
 
 Condition is confounded with well and imaging session, so classifiers can
 learn per-well illumination artifacts instead of biology. Before any

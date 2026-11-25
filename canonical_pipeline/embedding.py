@@ -1,11 +1,10 @@
 """
-Stage 7b — Unsupervised phenotype landscape (review B3).
+Stage 7b — Unsupervised phenotype landscape.
 
-Precise naming: this is plain UMAP on z-standardized features (no
-contrastive learning). The scaler is fit on TRAINING folds only (A2) and
-centroid distances are computed in the standardized feature space, so
-Euclidean distance is unit-free and meaningful.
-Falls back to PCA if umap-learn is unavailable.
+Plain UMAP on z-standardized features (no contrastive learning).
+The scaler is fit on TRAINING folds only and centroid distances are
+computed in the standardized feature space, so Euclidean distance is
+unit-free and meaningful. Falls back to PCA if umap-learn is unavailable.
 """
 import numpy as np
 import pandas as pd

@@ -47,7 +47,7 @@ def _pipe_mlp():
 
 # ----------------------------------------------------------------------
 def redundancy_screen(df, cols, rho_max=None):
-    """Greedy |Spearman| redundancy filter (review A8): keep a feature only
+    """Greedy |Spearman| redundancy filter: keep a feature only
     if its correlation with every already-kept feature is < rho_max.
     Features are visited in descending variance (after z-scaling)."""
     rho_max = rho_max or C.REDUNDANCY_RHO

@@ -53,7 +53,7 @@ def build_graph(skel):
 
 
 # ---- representative cell per condition (Figure 6 rule, canonical ids) -----
-_feat_path = ROOT / "changed_architecture" / "output" / "governance" / "features_with_folds.csv"
+_feat_path = ROOT / "canonical_pipeline" / "output" / "governance" / "features_with_folds.csv"
 feat = pd.read_csv(_feat_path if _feat_path.exists() else DATA / "features_with_folds.csv")
 feat["field"] = feat["crop_path"].str.extract(r"/(.+)_cell\d+\.png")[0]
 feat["cell_id"] = feat["crop_path"].str.extract(r"_cell(\d+)\.png")[0].astype(int)

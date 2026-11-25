@@ -1,11 +1,11 @@
 """
-Orchestrator for the revised architecture.
+Orchestrator for the canonical field-grouped pipeline.
 
-    python -m changed_architecture.run_all              # full run
-    python -m changed_architecture.run_all --limit 2    # smoke test
-    python -m changed_architecture.run_all --skip-deep  # no CNN stage
+    python -m canonical_pipeline.run_all              # full run
+    python -m canonical_pipeline.run_all --limit 2    # smoke test
+    python -m canonical_pipeline.run_all --skip-deep  # no CNN stage
 
-Stage order (see changed_architecture/README.md for the schematic):
+Stage order (see canonical_pipeline/README.md for the schematic):
     1-3  extraction   segmentation + QC/attrition + features + crops
     4    governance   canonical field-grouped folds (all models share them)
     5a   models       RF / selected-RF / MLP-graph / SHAP / ablation
@@ -76,7 +76,7 @@ def main():
     stage("7c consolidated report", run_report)
 
     log.close()
-    print("\nAll stages finished. See changed_architecture/output/report/REPORT.md")
+    print("\nAll stages finished. See canonical_pipeline/output/report/REPORT.md")
 
 
 if __name__ == "__main__":

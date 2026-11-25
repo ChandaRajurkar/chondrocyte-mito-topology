@@ -23,7 +23,7 @@ Outputs:
   data/crop_variants/<variant>/<cond>/<field>_cell<cid>.png
   data/crop_variants/manifest_<variant>.csv
 
-Run:  python -m changed_architecture.make_crop_variants [--limit-fields N]
+Run:  python -m canonical_pipeline.make_crop_variants [--limit-fields N]
 """
 import argparse
 import time
