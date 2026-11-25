@@ -1,0 +1,7 @@
+condition,fields_listed,fields_processed,fields_skipped_missing_channels,cells_with_matched_nucleus,cells_touching_image_edge,cells_graph_eligible,seconds
+DMSO,50,50,0,265,188,253,574.6
+IL13,50,48,2,176,125,175,468.8
+TNFa,51,51,0,218,152,212,361.4
+H2o2,49,49,0,170,118,162,335.3
+bgal,50,50,0,225,175,214,134.3
+TOTAL,250.0,248.0,2.0,1054.0,758.0,1016.0,1874.4

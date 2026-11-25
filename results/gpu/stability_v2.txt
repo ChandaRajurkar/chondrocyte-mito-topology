@@ -1,0 +1,9 @@
+Stability analysis — tag 'v2'
+
+mamba      OOF acc 0.559 [95% CI 0.512, 0.608]  macro-F1 0.540  bgal F1 0.904  n=1054
+resnet18   OOF acc 0.624 [95% CI 0.579, 0.667]  macro-F1 0.608  bgal F1 0.925  n=1054
+vit        OOF acc 0.629 [95% CI 0.586, 0.675]  macro-F1 0.611  bgal F1 0.923  n=1054
+
+McNemar mamba vs resnet18: mamba-only 95, resnet18-only 164, chi2=17.85, p=0.0000 -> significant
+McNemar mamba vs vit: mamba-only 94, vit-only 168, chi2=20.34, p=0.0000 -> significant
+McNemar resnet18 vs vit: resnet18-only 109, vit-only 114, chi2=0.07, p=0.7888 -> NOT significant

@@ -1,0 +1,13 @@
+# Install on the GPU machine (needs a CUDA GPU).
+# 1) PyTorch (+torchvision) with CUDA FIRST — match the server's CUDA, e.g.:
+#      pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#      verify:  python -c "import torch; print(torch.cuda.is_available())"   # True
+#   (torchvision is needed for train_vit.py; mamba-ssm below for train_mamba.py)
+# 2) Then the Mamba kernels (these compile CUDA code; need nvcc + ninja):
+causal-conv1d>=1.2.0
+mamba-ssm>=2.0.0
+# 3) The rest:
+numpy
+scikit-learn
+matplotlib
+optuna

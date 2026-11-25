@@ -1,0 +1,34 @@
+Vision-Mamba on crop protocol v2 (256px native -> 128px) [mito,nuc,dic] (real mamba_ssm CUDA)
+device: cuda | patch: 8 | depth: 6 | epochs: 50 | folds trained: [0, 1, 2, 3, 4]
+canonical split: data/canonical_manifest.csv (same as CPU leaderboard)
+
+=== HOLD-OUT FOLD 0 (comparable to CPU leaderboard row 'vision_mamba_scratch' — pure-PyTorch CPU emulation) ===
+5-class  accuracy 0.595  macro-F1 0.583
+              precision    recall  f1-score   support
+
+        DMSO       0.57      0.45      0.51        53
+        IL13       0.55      0.60      0.58        35
+        TNFa       0.53      0.74      0.62        43
+        H2o2       0.32      0.29      0.31        34
+        bgal       0.97      0.84      0.90        45
+
+    accuracy                           0.60       210
+   macro avg       0.59      0.59      0.58       210
+weighted avg       0.61      0.60      0.59       210
+
+3-class  accuracy 0.690  macro-F1 0.685
+              precision    recall  f1-score   support
+
+     control       0.64      0.72      0.68        53
+inflammation       0.66      0.83      0.73        78
+  senescence       0.81      0.53      0.64        79
+
+    accuracy                           0.69       210
+   macro avg       0.70      0.69      0.68       210
+weighted avg       0.71      0.69      0.69       210
+
+
+=== OUT-OF-FOLD (all 5 folds) ===
+5-class  OOF accuracy 0.559  macro-F1 0.540
+
+CAVEAT: n=1 biological replicate (one well per condition) -> within-experiment separability, NOT biological generalisation.

@@ -1,0 +1,34 @@
+ViT-B/16 (FULL fine-tune) on crop protocol v2 (256px native -> 224px) [mito,nuc,dic]
+device: cuda | epochs: 15 | folds trained: [0, 1, 2, 3, 4]
+canonical split: data/canonical_manifest.csv (same as CPU leaderboard)
+
+=== HOLD-OUT FOLD 0 (comparable to CPU leaderboard row 'vit_b16_linear_probe' / 'resnet18_transfer') ===
+5-class  accuracy 0.695  macro-F1 0.686
+              precision    recall  f1-score   support
+
+        DMSO       0.72      0.62      0.67        53
+        IL13       0.67      0.69      0.68        35
+        TNFa       0.62      0.74      0.67        43
+        H2o2       0.47      0.47      0.47        34
+        bgal       0.98      0.91      0.94        45
+
+    accuracy                           0.70       210
+   macro avg       0.69      0.69      0.69       210
+weighted avg       0.70      0.70      0.70       210
+
+3-class  accuracy 0.729  macro-F1 0.721
+              precision    recall  f1-score   support
+
+     control       0.72      0.62      0.67        53
+inflammation       0.69      0.78      0.73        78
+  senescence       0.78      0.75      0.76        79
+
+    accuracy                           0.73       210
+   macro avg       0.73      0.72      0.72       210
+weighted avg       0.73      0.73      0.73       210
+
+
+=== OUT-OF-FOLD (all 5 folds) ===
+5-class  OOF accuracy 0.629  macro-F1 0.611
+
+CAVEAT: n=1 biological replicate (one well per condition) -> within-experiment separability, NOT biological generalisation.

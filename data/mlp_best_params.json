@@ -1,0 +1,11 @@
+{
+  "n_layers": 3,
+  "n_units_l0": 25,
+  "n_units_l1": 95,
+  "n_units_l2": 24,
+  "learning_rate_init": 0.0023826804707742545,
+  "alpha": 1.0517560362992822e-05,
+  "batch_size": 32,
+  "activation": "tanh",
+  "hidden_layer_sizes": "(25, 95, 24)"
+}

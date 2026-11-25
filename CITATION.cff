@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or derived feature tables, please cite the accompanying manuscript."
+title: "Single-cell mitochondrial and nuclear morphometry distinguishes inflammation from senescence in human chondrocytes"
+type: software
+authors:
+  - family-names: Rajurkar
+    given-names: Chanda
+license: MIT
+keywords:
+  - chondrocyte
+  - senescence
+  - inflammation
+  - mitochondrial network topology
+  - graph theory
+  - morphometry
+  - vision transformer
+  - single-cell imaging
+

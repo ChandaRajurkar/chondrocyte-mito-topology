@@ -1,0 +1,25 @@
+# Install order matters.
+#
+# 1) PyTorch + torchvision with CUDA FIRST — match the GPU platform's CUDA
+#    version (check with `nvidia-smi`). Example for CUDA 12.1:
+#      pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#    Verify:
+#      python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+#      # must print True
+#
+# 2) Mamba CUDA kernels (compile from source; need nvcc + ninja on PATH).
+#    Only required for train_mamba.py — skip if you only need ViT/ResNet18.
+causal-conv1d>=1.2.0
+mamba-ssm>=2.0.0
+
+# 3) Everything else (CPU-only, pip-installable anywhere)
+numpy
+pandas
+pillow
+scikit-learn
+scipy
+matplotlib
+tqdm
+
+# 4) Only for cellpose_crosscheck.py (pin <4: the 4.x API changed)
+cellpose>=3.0,<4

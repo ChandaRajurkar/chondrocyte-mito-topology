@@ -1,0 +1,34 @@
+# Python / OS caches
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+*.egg-info/
+.venv*/
+
+# Generated verification / analysis outputs
+output/
+changed_architecture/output/
+
+# Confidential / large microscopy images, extracted crops & checkpoints
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+*.pt
+*.pth
+*.ckpt
+*.bin
+cell_crops*.npz
+data/crops/
+data/crops_v2/
+data/crop_variants/
+DMSO/
+IL13/
+TNFa/
+H2o2/
+bgal/
+annotations/
+
